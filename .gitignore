@@ -1,0 +1,48 @@
+# Operating System
+.DS_Store
+Thumbs.db
+*~
+
+# IDE and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node.js
+node_modules/
+dist/
+build/
+coverage/
+
+# Environment and Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs
+*.log
+
+# Temporary Files
+tmp/
+temp/
+.cache/
+
+# Local Application Data
+*.sqlite
+*.sqlite3
+*.db
+
+# Large Scientific Data
+# Add specific exclusions only when needed.
