@@ -609,3 +609,174 @@ The initial architecture is successful when:
 - SQLite data can be migrated and backed up.
 - Background processing does not block the interface.
 - The architecture can support additional scientific domains in future releases.
+
+<!-- SCIENTIFIC_DATA_ECOSYSTEM_AMENDMENT -->
+
+## Architecture Amendment: Scientific Data and Format Ecosystem
+
+### 1. Design Principle
+
+The architecture must support a large and continuously
+expanding range of scientific formats, instruments, and
+computational tools.
+
+The Core Platform must not contain format-specific logic
+for every scientific domain. Specialized interpretation
+belongs to plugins.
+
+### 2. Scientific Data Processing Pipeline
+
+The architecture introduces the following logical pipeline:
+
+1. File registration.
+2. File identity and content fingerprinting.
+3. Format detection.
+4. Candidate parser selection.
+5. Parsing and metadata extraction.
+6. Validation and normalization.
+7. Storage of extracted metadata and parser provenance.
+8. Optional specialized preview or visualization.
+
+Each stage must be independently extensible and capable
+of reporting partial success or failure.
+
+### 3. Format Detection Engine
+
+Format detection must not rely exclusively on file extensions.
+
+Detection may use:
+
+- File extension.
+- File signature or magic bytes.
+- Header and internal content.
+- Structural patterns.
+- Known producer or instrument identifiers.
+- Plugin-provided detection rules.
+
+The detection result should include the identified format,
+confidence or detection evidence where possible, and any
+ambiguity between candidate formats.
+
+Detection must never modify the original file.
+
+### 4. Scientific Plugin Responsibilities
+
+Plugins may provide one or more capabilities:
+
+- Format detection.
+- Parsing.
+- Metadata extraction.
+- Scientific validation.
+- Specialized preview or visualization.
+- Scientific calculations or analysis.
+- Workflow integration.
+
+Plugins must declare their supported formats and capabilities.
+A plugin may support multiple formats, and a format may have
+multiple candidate readers.
+
+The Core Platform owns plugin discovery, registration,
+compatibility checks, job coordination, and shared interfaces.
+
+### 5. Unified Scientific Data Model
+
+Plugins should map common information into shared structures
+where appropriate, including:
+
+- Source file and content version.
+- Producer, instrument, or software.
+- Experiment or calculation type.
+- Acquisition or calculation date.
+- Scientific methods and parameters.
+- Measurements, values, and units.
+- Molecular or material structures.
+- Processing status and validation findings.
+
+Domain-specific information must remain available through
+namespaced plugin metadata rather than being discarded
+or forced into unsuitable generic fields.
+
+### 6. Unknown and Unsupported Formats
+
+Unknown or unsupported files must remain first-class file
+records in the platform.
+
+The Core Platform must still support:
+
+- Project association.
+- Notes, tags, and descriptions.
+- File location and integrity information.
+- Generic preview when possible.
+- Later parsing when a suitable plugin is installed.
+
+Installing a plugin may trigger an optional re-analysis
+of previously registered files. This must be an explicit,
+traceable operation.
+
+### 7. Processing Jobs
+
+Parsing and scientific analysis must run as background jobs.
+
+The job system should support:
+
+- Progress reporting.
+- Cancellation where supported.
+- Structured errors and diagnostic logs.
+- Retry policies where appropriate.
+- Partial results.
+- Parser and plugin version tracking.
+
+Long-running scientific operations must not block the UI.
+
+### 8. File Identity, Versions, and Provenance
+
+Logical file identity, physical storage location, and file
+content version must be treated as separate concepts.
+
+A changed file must not silently replace the historical
+content associated with earlier parsing results.
+
+The architecture should support multiple locations,
+checksums, content revisions, and traceable parser executions.
+
+Linked files and managed copies must preserve the distinction
+between the user's original files and application-managed data.
+
+### 9. Security and Plugin Execution
+
+Built-in plugins are the initial implementation priority.
+
+Arbitrary third-party plugin installation and execution
+must not be assumed safe. External plugin support requires
+a separate security design, including permissions,
+dependency handling, and an appropriate isolation strategy.
+
+The MVP must not claim full sandboxing unless it is actually
+implemented and tested.
+
+### 10. Scientific Format Registry
+
+A separate Scientific Data Format and Device Registry will
+record:
+
+- Format and file extensions.
+- Producing software, instrument, or vendor.
+- Scientific domain and data category.
+- Detection and parsing capabilities.
+- Available libraries or dependencies.
+- Plugin ownership and version.
+- Support status and known limitations.
+- Test fixtures and validation status.
+
+The registry is expected to evolve continuously.
+
+### 11. MVP Boundary
+
+The MVP will implement the extensible architecture and a
+representative initial set of formats. It will not attempt
+to support every instrument or scientific application.
+
+Format support must be evaluated separately for detection,
+parsing, metadata extraction, validation, and visualization.
+
+<!-- END SCIENTIFIC_DATA_ECOSYSTEM_AMENDMENT -->

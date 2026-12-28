@@ -683,3 +683,99 @@ Its long-term architecture is based on a reusable, domain-independent core with 
 The product prioritizes data ownership, scientific traceability, interoperability, portability, and incremental development.
 
 The MVP establishes the foundation; future releases expand scientific capabilities without compromising the independence and reusability of the core platform.
+
+<!-- SCIENTIFIC_DATA_ECOSYSTEM_AMENDMENT -->
+
+## Architecture Amendment: Scientific Data Ecosystem
+
+**Status:** Approved Product Direction
+
+### 1. Broad Scientific Data Compatibility
+
+The platform must be designed to support a continuously
+expandable ecosystem of scientific data formats, instruments,
+analytical techniques, simulation tools, and computational
+chemistry software.
+
+The initial scope includes, but is not limited to:
+
+- Spectroscopy: NMR, FTIR, Raman, UV-Vis.
+- Analytical chemistry: GC-MS, LC-MS, HPLC.
+- Characterization: XRD, XPS, TGA, DSC, SEM, TEM.
+- Quantum chemistry: ORCA, Gaussian, Quantum ESPRESSO,
+  VASP, CP2K, Q-Chem.
+- Molecular simulation: GROMACS, LAMMPS, AMBER,
+  CHARMM, DeepMD-kit.
+- Molecular and crystallographic data: XYZ, CIF, PDB,
+  MOL, SDF, MOL2.
+- General scientific data: CSV, TSV, TXT, Excel, PDF,
+  images, and other documented formats.
+
+This list is illustrative, not exhaustive. The platform must
+not depend on a fixed or closed list of supported formats.
+
+### 2. Format-Independent File Management
+
+Every file must be manageable even when its format is unknown
+or no compatible parser is installed.
+
+Minimum capabilities include:
+
+- Registering and associating the file with projects.
+- Recording its location, name, size, and checksum when possible.
+- Adding notes, descriptions, and tags.
+- Providing a generic preview when technically possible.
+- Preserving the original file without modification.
+- Supporting later re-analysis when a compatible plugin
+  becomes available.
+
+Unknown formats must not prevent file registration.
+
+### 3. Scientific Format Ecosystem
+
+Format recognition, scientific interpretation, metadata
+extraction, validation, and specialized visualization must
+be extensible through scientific plugins.
+
+The Core Platform owns general file management and shared
+data structures. Domain-specific plugins own format-specific
+interpretation.
+
+### 4. Unified Metadata and Provenance
+
+Extracted metadata must preserve:
+
+- Original file identity and content version.
+- Source format and producer, when known.
+- Plugin and parser version.
+- Extraction timestamp and processing status.
+- Units and scientific context where available.
+- Links to the original source and related research entities.
+
+Original data and extracted interpretations must remain
+separate. Re-processing must not silently overwrite previous
+results.
+
+### 5. Incremental Compatibility Strategy
+
+The supported-format registry is an evolving project artifact.
+New formats may be proposed and added without redesigning
+the Core Platform.
+
+MVP support must prioritize a small, representative set of
+formats. Comprehensive instrument and software coverage is
+a long-term objective, not an MVP completion requirement.
+
+### 6. Product Requirement
+
+The platform must distinguish between:
+
+1. File management support.
+2. Format recognition support.
+3. Scientific parsing and metadata extraction support.
+4. Specialized preview and visualization support.
+
+A file may be supported at one level without being supported
+at all other levels.
+
+<!-- END SCIENTIFIC_DATA_ECOSYSTEM_AMENDMENT -->

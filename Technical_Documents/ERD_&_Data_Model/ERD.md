@@ -493,3 +493,149 @@ The initial model is successful when:
 - Plugin-specific metadata can be added without modifying Core entity definitions.
 - Database migrations preserve existing data.
 - Backup and restoration can recover the database and associated project content.
+
+<!-- SCIENTIFIC_DATA_ECOSYSTEM_AMENDMENT -->
+
+## Data Model Amendment: Scientific Files, Content Versions, and Parsing
+
+### 1. Separate File Identity, Content, and Location
+
+The data model must distinguish three concepts:
+
+- **File Record:** the logical file known to the application.
+- **File Content Version:** a specific immutable state of
+  that file's content, identified by checksum when possible.
+- **File Location:** a physical location where a content
+  version is or was available.
+
+This separation prevents a changed file from silently
+overwriting the scientific meaning of an earlier version.
+
+A File Record may have multiple locations and multiple
+content versions. A location may be linked to an external
+file or refer to an application-managed copy.
+
+### 2. Scientific Format Information
+
+The model should support format information independently
+from file identity.
+
+Suggested fields include:
+
+- Detected format identifier.
+- File extension and detected media type.
+- Producer software, instrument, or vendor.
+- Scientific domain and data category.
+- Detection method and evidence.
+- Detection confidence, when available.
+- Detection timestamp and detector version.
+
+A file may have an unknown or ambiguous format.
+
+### 3. Parser Execution
+
+Introduce a parser execution record to preserve the history
+of scientific interpretation.
+
+Suggested entity: `ParserExecution`
+
+Suggested fields:
+
+- Parser execution ID.
+- File content version ID.
+- Plugin ID and plugin version.
+- Parser ID and parser version.
+- Start and completion timestamps.
+- Execution status.
+- Error and diagnostic information.
+- Output metadata reference.
+- Processing configuration or relevant parameters.
+
+Repeated parsing must create traceable execution records
+rather than silently replacing previous results.
+
+### 4. Extracted Metadata
+
+Extracted scientific metadata should be stored separately
+from the original file and linked to its content version
+and parser execution.
+
+Suggested entity: `ExtractedMetadata`
+
+Suggested fields:
+
+- Metadata ID.
+- File content version ID.
+- Parser execution ID.
+- Metadata namespace.
+- Metadata key and value.
+- Data type.
+- Unit, when applicable.
+- Scientific context.
+- Extraction provenance.
+
+Common metadata may be normalized into shared structures.
+Specialized information should remain available through
+plugin-specific namespaces.
+
+### 5. Format and Plugin Registry
+
+The model should accommodate registry records for:
+
+- Scientific formats.
+- Producers, instruments, and software.
+- Plugins and plugin versions.
+- Parser implementations.
+- Supported format and capability relationships.
+
+The registry may initially be implemented using versioned
+plugin manifests and application-managed definitions.
+It does not require every registry item to become a database
+table in the MVP.
+
+### 6. Relationships and Provenance
+
+Relationships should be capable of connecting projects,
+files, content versions, parser executions, experiments,
+calculations, structures, and scientific results.
+
+Examples include:
+
+- derived_from
+- analyzed_by
+- generated_by
+- measured_from
+- calculated_from
+- represents
+- supersedes
+
+Generic polymorphic relationships require application-level
+reference validation unless implemented through a more
+strictly typed relational design.
+
+### 7. Unknown Formats
+
+A file record must be valid even when no format or parser
+can be identified.
+
+Format detection and parser availability must therefore
+not be mandatory foreign-key dependencies for file creation.
+
+A later plugin installation may enable new parser executions
+for existing file content versions.
+
+### 8. Migration and Implementation Boundary
+
+The existing Project, File Record, File Location, File Metadata,
+Parser Execution History, Plugin, and Relationship concepts
+remain valid as initial foundations.
+
+Before database implementation, the detailed schema must
+resolve the relationship between File Record, File Content
+Version, and File Location.
+
+The MVP should implement the smallest reliable version of
+this model, while preserving migration paths for richer
+provenance and scientific metadata.
+
+<!-- END SCIENTIFIC_DATA_ECOSYSTEM_AMENDMENT -->
