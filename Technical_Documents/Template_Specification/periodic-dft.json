@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1",
+  "id": "ocrp.periodic-dft",
+  "version": "0.1.0",
+  "name": "Periodic DFT",
+  "description": "Plane-wave DFT study of periodic structures.",
+  "project_type": "computational",
+  "categories": ["Structures", "Inputs", "Outputs", "Pseudopotentials", "Figures", "Notes"],
+  "folders": ["structures", "calculations", "pseudopotentials", "figures", "notes"],
+  "plugins": ["ocrp.qe"],
+  "stages": [
+    {"title": "Structure setup", "tasks": ["Build the initial structure", "Choose pseudopotentials"]},
+    {"title": "Optimization", "tasks": ["Test cutoff and k-points", "Run vc-relax"]},
+    {"title": "SCF", "tasks": ["Run SCF on the optimized structure"]},
+    {"title": "Electronic properties", "tasks": ["Calculate band structure", "Calculate density of states"]},
+    {"title": "Analysis", "tasks": ["Compare structures", "Prepare figures"]}
+  ]
+}
