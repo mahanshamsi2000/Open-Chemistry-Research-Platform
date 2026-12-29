@@ -279,18 +279,10 @@ SQLite is the initial database.
 
 It stores:
 
-- Projects
-- Tasks
-- Milestones
-- File records
-- File locations
-- Extracted metadata
-- Notes metadata
-- Relationships
-- Tags
-- Template records
-- Plugin registrations
-- Job status
+- In each project database: the data of that project, as defined in the ERD & Data Model document.
+- In the application database: the project index and a cache of templates and plugins.
+
+In version 0.1, background job status is kept in memory. Parsing results are recorded per execution.
 
 The database should support schema migrations and stable internal IDs.
 

@@ -528,28 +528,11 @@ Project data should remain portable between supported operating systems wherever
 
 ## 13. Data Model — Initial Concept
 
-The initial data model should include the following entities:
+The entities, fields and integrity rules are defined in the ERD & Data Model document. It is the single source for the data model.
 
-- Project
-- ProjectTemplate
-- Task
-- Milestone
-- FileRecord
-- FileLocation
-- FileMetadata
-- Note
-- Tag
-- Relationship
-- Plugin
-- ScientificRecord
+The main concepts are projects, files with content versions and locations, categories, records, notes, milestones and tasks, relationships, parser results and the activity log.
 
-The model should use stable internal identifiers and explicit relationships.
-
-Scientific-specific entities should be introduced by plugins or extension schemas rather than embedded directly into the core.
-
-SQLite is the proposed initial local database.
-
-The detailed ERD and migration strategy will be defined in the Technical Architecture and ERD documents.
+Scientific-specific data is added by plugins through namespaced metadata, not through core tables.
 
 ---
 
