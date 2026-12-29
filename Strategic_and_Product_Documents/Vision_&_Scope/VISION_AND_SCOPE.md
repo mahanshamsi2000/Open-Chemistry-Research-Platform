@@ -79,5 +79,4 @@ Publication and Supporting Information packages, formula and mechanism library, 
 
 ## 11. Open Questions
 
-1. Which open-source license?
-2. Is a Persian, right-to-left interface needed?
+1. Is a Persian, right-to-left interface needed?

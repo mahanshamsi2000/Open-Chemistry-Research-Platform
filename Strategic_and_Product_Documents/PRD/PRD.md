@@ -6,7 +6,7 @@
 **Status:** Approved Product Direction — Pending Technical Validation  
 **Date:** 2026-12-29  
 **Target:** Cross-platform Desktop Application  
-**License:** To be decided
+**License:** Apache-2.0 (ADR-003)
 
 ---
 
@@ -628,7 +628,6 @@ The following matters remain open and must be resolved through technical archite
 9. Search implementation.
 10. Template schema and version compatibility.
 11. Internationalization strategy.
-12. Open-source license selection.
 
 These are not reasons to delay the PRD. They are implementation and architecture decisions.
 
