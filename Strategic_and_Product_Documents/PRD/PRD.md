@@ -627,7 +627,6 @@ The following matters remain open and must be resolved through technical archite
 8. Database migration strategy.
 9. Search implementation.
 10. Template schema and version compatibility.
-11. Internationalization strategy.
 
 These are not reasons to delay the PRD. They are implementation and architecture decisions.
 

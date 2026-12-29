@@ -54,6 +54,7 @@ Individual use comes first.
 - Templates: periodic DFT, synthesis, writing and translation.
 - Plugins: Quantum ESPRESSO parser and periodic structure view; basic spectrum and table plot.
 - Added files are copied into the project by default; large files can be linked (see ADR-001).
+- English interface with translation files; Persian text and paths supported (ADR-004).
 ## 7. Later
 
 Publication and Supporting Information packages, formula and mechanism library, literature management, more parsers, remote and HPC access, laboratory resources and budget, team features, template marketplace, optional AI.
@@ -79,4 +80,4 @@ Publication and Supporting Information packages, formula and mechanism library, 
 
 ## 11. Open Questions
 
-1. Is a Persian, right-to-left interface needed?
+None at this stage.
