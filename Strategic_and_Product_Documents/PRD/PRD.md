@@ -266,8 +266,7 @@ The first implementation should prioritize:
 |---|---|
 | XYZ | Structure parsing and basic preview |
 | CIF | Structure parsing and basic preview |
-| ORCA Input/Output | Basic format recognition and metadata extraction |
-| Gaussian Input/Output | Basic format recognition and metadata extraction |
+| Quantum ESPRESSO Input/Output | Format recognition and metadata extraction |
 | CSV | Tabular data preview |
 | PDF | File indexing, attachment, and basic preview |
 
@@ -510,7 +509,7 @@ Project data should remain portable between supported operating systems wherever
 
 ### Workflow C: Inspect a Computational Calculation
 
-1. User adds an ORCA or Gaussian calculation directory.
+1. User adds a Quantum ESPRESSO calculation directory.
 2. The application identifies supported input and output files.
 3. The parser extracts available metadata.
 4. The application presents the relevant calculation information.
