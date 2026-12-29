@@ -53,7 +53,7 @@ Individual use comes first.
 - Search and backup.
 - Templates: periodic DFT, synthesis, writing and translation.
 - Plugins: Quantum ESPRESSO parser and periodic structure view; basic spectrum and table plot.
-
+- Added files are copied into the project by default; large files can be linked (see ADR-001).
 ## 7. Later
 
 Publication and Supporting Information packages, formula and mechanism library, literature management, more parsers, remote and HPC access, laboratory resources and budget, team features, template marketplace, optional AI.
@@ -79,7 +79,8 @@ Publication and Supporting Information packages, formula and mechanism library, 
 
 ## 11. Open Questions
 
-1. When a file is added to a project, is it copied into the project folder or linked in place? The current PRD makes linking the default.
-2. Where is the database: one per workspace or one per project?
-3. Which open-source license?
-4. Is a Persian, right-to-left interface needed?
+1. Where is the database: one per workspace or one per project?
+2. Which open-source license?
+3. Is a Persian, right-to-left interface needed?
+
+
