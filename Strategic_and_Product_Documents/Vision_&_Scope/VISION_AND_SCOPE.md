@@ -79,8 +79,5 @@ Publication and Supporting Information packages, formula and mechanism library, 
 
 ## 11. Open Questions
 
-1. Where is the database: one per workspace or one per project?
-2. Which open-source license?
-3. Is a Persian, right-to-left interface needed?
-
-
+1. Which open-source license?
+2. Is a Persian, right-to-left interface needed?

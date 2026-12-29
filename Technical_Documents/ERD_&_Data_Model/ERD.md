@@ -62,6 +62,12 @@ File names and filesystem paths are not permanent identifiers.
 - Managed copies are stored inside project-managed storage.
 - JSON/YAML files store project and template definitions where appropriate.
 
+### 2.5 Database Layout
+
+- Each project keeps its own SQLite database inside its folder. It is the source of truth for that project.
+- The application keeps a central index for cross-project search. It can be rebuilt from the projects at any time.
+- Paths inside a project are stored relative to the project folder (see ADR-002).
+
 ### 2.4 Explicit Relationships
 
 Relationships must be represented explicitly rather than inferred only from file names or folder structures.
@@ -82,7 +88,6 @@ Represents a research project.
 | project_type | TEXT | Project classification |
 | status | TEXT | Active, archived, completed |
 | template_id | TEXT / NULL | Source template |
-| root_path | TEXT | Project root directory |
 | created_at | TEXT | Creation timestamp |
 | updated_at | TEXT | Last update |
 
@@ -136,7 +141,7 @@ Associates files with projects.
 | role | TEXT / NULL | Optional project-specific role |
 | added_at | TEXT | Association timestamp |
 
-This enables a file to be associated with multiple projects without duplicating its logical identity.
+Each project database holds its own file records. A file used in two projects is copied or linked into each. This table is to be removed in the next data model revision.
 
 ### 3.5 Note
 
@@ -361,11 +366,11 @@ Example:
 A researcher indexes an existing ORCA output file.
 
 1. The application creates a File Record.
-2. A Linked File Location references the original file.
+2. By default the file is copied into the project (a `managed` location). For large files the user may link it instead.
 3. The file is associated with a research project.
-4. The user requests a managed copy.
-5. The application creates a second File Location of type `managed`.
-6. Both locations reference the same logical File Record if their contents are identical at the time of copying.
+4. The original path is recorded as the source of the copy.
+5. A linked file has a `linked` location only.
+6. Locations share one File Record only when one is a copy of the other.
 
 If the original file later changes, the application must detect the checksum difference and report the changed state.
 
@@ -484,7 +489,7 @@ Activity logging must be privacy-conscious and should not be used to infer scien
 The initial model is successful when:
 
 - Projects can be created and retrieved.
-- Files can be associated with multiple projects.
+- Each project can be opened on its own, and the central index can be rebuilt.
 - Original and managed file locations are represented independently.
 - Checksums and file metadata are stored correctly.
 - Notes remain accessible as Markdown files.

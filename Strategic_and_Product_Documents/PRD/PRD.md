@@ -143,8 +143,8 @@ The following modules define the long-term product scope. Not all are included i
 
 ### 5.1 Scientific File Manager
 
-- Index existing folders without requiring file relocation.
-- Support optional copying into managed project storage.
+- Copy added files into the project by default (ADR-001).
+- Link large or existing files in place when the user chooses.
 - Detect scientific file types.
 - Extract available metadata.
 - Provide scientific file previews.
@@ -248,9 +248,9 @@ The MVP must establish a foundation that can be expanded without replacing the c
 
 **B. Scientific File Management**
 
-- Index existing folders.
-- Preserve original file locations.
-- Allow users to explicitly copy selected files into managed project storage.
+- Add files to a project; copy them into the project by default.
+- Suggest linking for large files; index existing folders.
+- Never modify, move or delete the original files.
 - Track original and managed file locations.
 - Detect supported file formats.
 - Calculate file checksums.
@@ -332,8 +332,8 @@ These capabilities may be introduced in later releases.
 | ID | Requirement | Priority |
 |---|---|---|
 | FR-001 | Users can create and manage research projects. | MVP |
-| FR-002 | Users can index existing folders without moving files. | MVP |
-| FR-003 | Users can explicitly copy files into managed project storage. | MVP |
+| FR-002 | Users can link files and existing folders without moving them. | MVP |
+| FR-003 | Added files are copied into the project by default; the user can choose to link. | MVP |
 | FR-004 | Original and managed file locations are tracked separately. | MVP |
 | FR-005 | The system calculates checksums for indexed files. | MVP |
 | FR-006 | The system recognizes the initial supported scientific formats. | MVP |
@@ -361,15 +361,9 @@ These capabilities may be introduced in later releases.
 
 ## 8. File Management and Storage Policy
 
-### 8.1 Linked Files
+### 8.1 Managed Copies (Default)
 
-Files remain in their original locations.
-
-The application stores references and metadata rather than forcing files into an application-specific directory.
-
-### 8.2 Managed Copies
-
-Users may explicitly request a copy of a file inside managed project storage.
+Adding a file copies it into the project folder (ADR-001).
 
 Rules:
 
@@ -379,6 +373,12 @@ Rules:
 - Checksums are used to detect changes and possible duplicates.
 - The system must not silently overwrite an existing managed copy.
 - Synchronization between copies is not automatic in the MVP.
+
+### 8.2 Linked Files
+
+The application suggests linking for large files; the user decides. The size threshold is configurable.
+
+Linked files stay in their original locations. A project with linked files is not fully portable, and the user must be told.
 
 ### 8.3 File Identity
 
@@ -505,8 +505,8 @@ Project data should remain portable between supported operating systems wherever
 3. Supported file types are identified.
 4. Metadata is extracted where possible.
 5. The user reviews and corrects classifications.
-6. The files are linked to the project.
-7. The user may explicitly request managed copies.
+6. The files are copied into the project by default.
+7. The user may choose to link large files instead.
 
 ### Workflow C: Inspect a Computational Calculation
 
@@ -656,8 +656,8 @@ These are not reasons to delay the PRD. They are implementation and architecture
 The MVP is considered complete when:
 
 - Users can create and manage research projects.
-- Users can index existing folders without relocating original files.
-- Users can explicitly create managed copies.
+- Added files are copied into the project by default.
+- Users can link files and existing folders without relocating them.
 - Original and managed locations are distinguishable.
 - Initial supported formats can be recognized and processed to the agreed level.
 - Basic metadata can be extracted and edited.

@@ -273,6 +273,10 @@ The Core should not import or require a specific chemistry plugin to start.
 
 SQLite is the initial database.
 
+- Each project keeps its own SQLite database inside its folder. It is the source of truth for that project.
+- The application keeps a central index for cross-project search. It can be rebuilt from the projects at any time.
+- Paths inside a project are stored relative to the project folder (see ADR-002).
+
 It stores:
 
 - Projects
@@ -296,21 +300,22 @@ SQLite FTS5 is the proposed initial full-text search mechanism.
 
 The system supports two distinct storage modes.
 
-**Linked Files**
+**Managed Copies (default, ADR-001)**
 
-- Original files remain in their current locations.
-- The database records their locations and metadata.
-- The application does not modify the originals.
-
-**Managed Copies**
-
-- The user explicitly requests a copy.
+- Adding a file copies it into the project.
 - The original remains unchanged.
 - The managed copy receives its own storage record.
 - Both locations are connected through an explicit relationship.
 - Checksums support integrity checks and duplicate detection.
 
 Automatic synchronization between the two copies is not part of MVP.
+
+**Linked Files**
+
+- Suggested for large files; the user decides.
+- Original files remain in their current locations.
+- The database records their locations and metadata.
+- The application does not modify the originals.
 
 ### 7.3 Project Directory
 
@@ -576,7 +581,8 @@ Validate core file operations and application startup on Linux, Windows, and mac
 | Architecture style | Modular monolith |
 | Extension model | Core + Plugins |
 | Initial search | SQLite FTS5 |
-| File handling | Linked Files + explicit Managed Copies |
+| File handling | Managed copy by default, optional linking |
+| Database layout | One per project + rebuildable central index |
 | Plugin marketplace | Deferred |
 | Multi-user synchronization | Deferred |
 
