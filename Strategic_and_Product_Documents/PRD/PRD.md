@@ -355,6 +355,10 @@ These capabilities may be introduced in later releases.
 | FR-023 | The application supports future team roles and permissions. | Foundation |
 | FR-024 | The system provides backup and recovery mechanisms. | Initial implementation |
 | FR-025 | AI functionality can be added without making it mandatory. | Architecture |
+| FR-026 | Users can compare calculations and see differing settings. | MVP |
+| FR-027 | The system reports duplicate files without merging or deleting them. | MVP |
+| FR-028 | Users can analyze pseudo-first-order kinetics from CSV data. | MVP |
+| FR-029 | A photocatalysis template is provided. | MVP |
 
 ---
 

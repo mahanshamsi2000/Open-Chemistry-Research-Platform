@@ -1,0 +1,17 @@
+{
+  "schema_version": "0.1",
+  "id": "ocrp.writing",
+  "version": "0.1.0",
+  "name": "Writing and translation",
+  "description": "Articles, theses, books and translations.",
+  "project_type": "writing",
+  "categories": ["Sources", "Drafts", "Figures", "Correspondence", "Final"],
+  "folders": ["sources", "drafts", "figures", "correspondence", "final"],
+  "stages": [
+    {"title": "Sources", "tasks": ["Collect sources"]},
+    {"title": "Outline", "tasks": ["Write the outline"]},
+    {"title": "Draft", "tasks": ["Write or translate the first draft"]},
+    {"title": "Revision", "tasks": ["Revise and check references"]},
+    {"title": "Submission", "tasks": ["Prepare the final files", "Submit"]}
+  ]
+}

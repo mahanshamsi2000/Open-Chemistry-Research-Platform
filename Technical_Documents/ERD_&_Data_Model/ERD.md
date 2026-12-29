@@ -96,6 +96,15 @@ Automatic completion is only suggested; the user confirms it. ActivityLog is app
 
 Entity types: file, file_version, record, note, task, milestone. Examples: derived_from, generated_by, calculated_from, measured_from, supersedes. Provenance of derived results points to a file_version.
 
+### 3.8 Analyses
+
+Results that the user derives from data, such as a fitted rate constant.
+
+| Table | Fields | Notes |
+|---|---|---|
+| Analysis | record_id, analysis_type, tool_id, tool_version, parameters_json, results_json, created_at | A new run adds a new row |
+| AnalysisInput | analysis_id, version_id | Composite key; the exact file versions used |
+
 ## 4. Diagram
 
 ```mermaid
@@ -114,6 +123,9 @@ erDiagram
     Note ||--o{ NoteLink : links
     Tag ||--o{ EntityTag : labels
     Task ||--o{ TaskMilestone : in
+    Record ||--o{ Analysis : has
+    Analysis ||--o{ AnalysisInput : uses
+    FileVersion ||--o{ AnalysisInput : input_to
     Milestone ||--o{ TaskMilestone : contains
 ```
 

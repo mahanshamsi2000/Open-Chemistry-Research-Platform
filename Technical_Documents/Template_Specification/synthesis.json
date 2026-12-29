@@ -1,0 +1,17 @@
+{
+  "schema_version": "0.1",
+  "id": "ocrp.synthesis",
+  "version": "0.1.0",
+  "name": "Synthesis",
+  "description": "Preparation and characterization of compounds and materials.",
+  "project_type": "experimental",
+  "categories": ["Procedures", "Characterization", "Figures", "References", "Writing"],
+  "folders": ["procedures", "characterization", "figures", "references", "writing"],
+  "stages": [
+    {"title": "Planning", "tasks": ["Review literature", "List materials and safety notes"]},
+    {"title": "Reaction", "tasks": ["Record the procedure and observations"]},
+    {"title": "Purification", "tasks": ["Record the method and yield"]},
+    {"title": "Characterization", "tasks": ["Collect and check characterization data"]},
+    {"title": "Analysis", "tasks": ["Interpret results", "Prepare figures"]}
+  ]
+}
