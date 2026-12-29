@@ -56,6 +56,9 @@ Individual use comes first.
 - Added files are copied into the project by default; large files can be linked (see ADR-001).
 - English interface with translation files; Persian text and paths supported (ADR-004).
 - Comparison table of calculations, with differences in settings highlighted.
+- Duplicate file report.
+- Pseudo-first-order kinetics from CSV data.
+- Photocatalysis template.
 ## 7. Later
 
 Publication and Supporting Information packages, formula and mechanism library, literature management, more parsers, remote and HPC access, laboratory resources and budget, team features, template marketplace, optional AI.

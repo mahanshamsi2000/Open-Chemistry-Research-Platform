@@ -86,3 +86,23 @@ Missing samples: not converged, interrupted, error, relax, other pw.x outputs.
 
 1. Own line-based parser, or reuse of ASE for structures.
 2. Recognition of `.save` folders and large binary files.
+
+## 7. Recognized Only in Version 0.1
+
+These files are categorized by extension and not parsed.
+
+| Extensions | Category |
+|---|---|
+| .dsw | UV-Vis |
+| .spa | FTIR |
+| .opju | Plot projects |
+| .rd | XRD |
+| .zip, .rar | Archives (not unpacked) |
+
+Reading `.dsw` is a candidate. Existing libraries must first be checked for license and accuracy.
+
+## 8. Kinetics from CSV (SR-19)
+
+- The user selects time, value and the zero-time point.
+- C/C0 is taken as A/A0 at a fixed wavelength, assuming the Beer-Lambert law holds and no other species absorbs there.
+- k is the slope of ln(C0/C) against time. R² and the used points are shown.

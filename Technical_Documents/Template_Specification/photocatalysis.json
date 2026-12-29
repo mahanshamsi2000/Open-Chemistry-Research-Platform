@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.1",
+  "id": "ocrp.photocatalysis",
+  "version": "0.1.0",
+  "name": "Photocatalysis",
+  "description": "Preparation, characterization and testing of photocatalysts.",
+  "project_type": "experimental",
+  "categories": ["XRD", "FTIR", "SEM and EDS", "DRS", "Electrochemistry", "UV-Vis", "Figures", "References", "Writing"],
+  "folders": ["characterization", "kinetics", "figures", "references", "writing"],
+  "stages": [
+    {"title": "Preparation", "tasks": ["Record synthesis procedures", "Label samples"]},
+    {"title": "Characterization", "tasks": ["Collect structural data", "Collect optical and electrochemical data"]},
+    {"title": "Optimization", "tasks": ["Test catalyst amount", "Test concentration and pH"]},
+    {"title": "Kinetics and scavengers", "tasks": ["Run dark adsorption", "Run kinetic series", "Run scavenger tests"]},
+    {"title": "Reusability", "tasks": ["Run repeated cycles"]},
+    {"title": "Writing", "tasks": ["Prepare figures", "Write the report"]}
+  ]
+}

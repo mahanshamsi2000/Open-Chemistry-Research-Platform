@@ -42,6 +42,7 @@ A template is rejected, with a clear message, if a required field is missing, th
 |---|---|
 | Periodic DFT | Structure setup, optimization, SCF, electronic properties, analysis |
 | Synthesis | Planning, reaction, purification, characterization, analysis |
+| Photocatalysis | Preparation, characterization, optimization, kinetics and scavengers, reusability, writing |
 | Writing and translation | Sources, outline, draft, revision, submission |
 
 ## 6. Deferred

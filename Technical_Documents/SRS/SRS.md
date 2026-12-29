@@ -34,6 +34,8 @@ Testable requirements for version 0.1. Product goals are in the PRD, data in the
 | SR-15 | Edit and save templates | A saved template creates a new project with the same categories and stages | FR-016 |
 | SR-16 | Load built-in plugins | Removing a plugin does not prevent projects from opening | FR-017, FR-018 |
 | SR-17 | Compare calculations | Selected calculations appear in one table; differing settings are highlighted | |
+| SR-18 | Report duplicate files | Files with equal checksums are listed; nothing is merged or deleted automatically | |
+| SR-19 | Analyze kinetics from CSV | For selected data, C/C0 and a pseudo-first-order k with R² are shown, and experiments can be compared | |
 
 ## 4. Non-Functional Requirements
 
