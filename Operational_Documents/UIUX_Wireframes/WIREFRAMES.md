@@ -66,7 +66,7 @@ Dropping files on the list copies them. For large files a dialog suggests linkin
 
 A converged result can suggest completing a task: [Confirm] [Dismiss].
 
-## 7. Compare Calculations (proposed)
+## 7. Compare Calculations (SR-17)
 
 ```text
 | Record     | Status    | E total (Ry)  | k-points | Dispersion |
